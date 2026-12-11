@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Junjie Ma</title>
-<meta name="description" content="Junjie Ma — M.S. student in Artificial Intelligence at George Mason University. Research on traceable multi-agent AI systems, computer vision, and robotics.">
+<meta name="description" content="Junjie Ma — M.S. student in Artificial Intelligence at George Mason University. Research on spatial-semantic visual understanding, autonomous perception, 3D vision, and multimodal reasoning.">
+<meta property="og:title" content="Junjie Ma">
+<meta property="og:description" content="M.S. in Artificial Intelligence, George Mason University. Visual perception and multimodal systems whose outputs can be traced to evidence.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xltv123.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
@@ -16,6 +20,7 @@
     <a class="brand" href="#top">Junjie Ma</a>
     <div class="links">
       <a href="#research">Research</a>
+      <a href="#publications">Papers</a>
       <a href="#projects">Projects</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
@@ -29,22 +34,23 @@
       <h1>Junjie Ma</h1>
       <p class="role">M.S. in Artificial Intelligence · George Mason University</p>
       <p class="lead">
-        I build AI systems whose outputs can be checked. My work combines multi-agent
-        LLM pipelines, computer vision, and structured data so that every claim in a
-        system's report can be traced back to the image region, database record, or
-        source document that supports it. I am applying to Ph.D. programs for Fall 2027
-        in computer science, AI, and robotics.
+        I work on visual perception and multimodal systems whose outputs can be checked
+        against evidence. My recent projects test when vision-language models really ground
+        their answers in what they see: telling a real state change from a change of
+        viewpoint, reading degraded handwriting, and tracing each number in a bridge
+        inspection report back to an image region or database record. I am applying to
+        Ph.D. programs for Fall 2027 in computer science, AI, and robotics.
       </p>
       <div class="tags">
-        <span>Multi-agent systems</span>
-        <span>Traceable AI</span>
-        <span>Computer vision</span>
-        <span>Infrastructure inspection</span>
-        <span>Robotics &amp; UAVs</span>
+        <span>Spatial-semantic visual understanding</span>
+        <span>Autonomous perception</span>
+        <span>3D vision</span>
+        <span>Multimodal reasoning</span>
       </div>
       <div class="actions">
         <a class="btn primary" href="mailto:jma21@gmu.edu">Email me</a>
         <a class="btn" href="#research">See research</a>
+        <a class="btn" href="#publications">Papers</a>
       </div>
     </div>
   </section>
@@ -52,115 +58,173 @@
   <section class="news">
     <h2>News</h2>
     <ul>
-      <li><time>Jan 2027</time><span>Presenting <em>Bridge Defect Scoper</em> at the 106th Transportation Research Board (TRB) Annual Meeting, Washington, DC.</span></li>
+      <li><time>Jan 2027</time><span>Presenting <em>Bridge Defect Scoper</em> at the 2027 Transportation Research Board (TRB) Annual Meeting, Washington, DC.</span></li>
       <li><time>Dec 2026</time><span>Expected completion of the M.S. in Artificial Intelligence at GMU.</span></li>
-      <li><time>Sep 2026</time><span>Started the capstone project on auditable clinical-trial document checking, and joined the UAV prototyping course at the GMU MIX Lab.</span></li>
+      <li><time>Fall 2026</time><span>Second paper on the extended <em>Bridge Defect Scoper</em> system accepted at the Cross-AI Symposium 2026.</span></li>
+      <li><time>Fall 2026</time><span>Served as a reviewer for the 2027 TRB Annual Meeting.</span></li>
+      <li><time>Sep 2026</time><span>Started the M.S. capstone on auditable clinical-trial document checking, and joined the UAV prototyping course at the GMU MIX Lab.</span></li>
     </ul>
   </section>
 
   <section id="research">
     <h2>Research</h2>
-    <article class="card feature">
-      <p class="eyebrow">Accepted · TRB Annual Meeting 2027</p>
-      <h3>Bridge Defect Scoper: Vertical Instantiation of Multi-Agent Framework for Controlled and Traceable Bridge Assessment</h3>
-      <p class="authors"><strong>Junjie Ma</strong>, Duoduo Liao</p>
-      <p>
-        <strong>Question.</strong> Can an AI system combine a defect seen in an inspection image
-        with engineering guidance and bridge records, and then show which evidence supports each
-        claim in its report?
-      </p>
-      <p>
-        <strong>System.</strong> Built on the AgentMaster planning–execution–reporting architecture,
-        a planner routes each task to specialized components: YOLO-based visual defect detection,
-        retrieval from engineering references, text-to-SQL queries over bridge databases, and risk
-        assessment. A reporting agent assembles the evidence from those outputs.
-      </p>
-      <p>
-        <strong>My role.</strong> Collected and prepared the data, developed and tuned the visual
-        defect models, co-designed and implemented the system, and co-analyzed results and co-wrote
-        the manuscript.
-      </p>
-      <div class="metrics">
-        <div><span class="num">91.36%</span><span class="lbl">end-to-end report score on a 50-task benchmark</span></div>
-        <div><span class="num">94.0%</span><span class="lbl">text-to-SQL accuracy with routing (87.2% standalone)</span></div>
-        <div><span class="num">0.495</span><span class="lbl">mAP@0.5 on a four-class bridge defect dataset</span></div>
-      </div>
-      <p class="muted">
-        <strong>Next.</strong> Hold out entire structures and capture conditions during evaluation,
-        measure small-defect recall at fixed precision, and test whether each report claim can be
-        traced to its supporting image region, query result, or source passage.
-      </p>
-    </article>
-  </section>
+    <div class="stack-cards">
+      <article class="card feature">
+        <p class="eyebrow">Lead researcher · Sep 2025 – present · Two accepted papers</p>
+        <h3>Bridge Defect Scoper: A Traceable Multimodal Multi-Agent System</h3>
+        <p class="authors">with Duoduo Liao · George Mason University</p>
+        <p>
+          <strong>Question.</strong> Can an AI system combine a defect seen in an inspection image
+          with engineering guidance and bridge records, and then show which evidence supports each
+          claim in its report?
+        </p>
+        <p>
+          <strong>System.</strong> A controlled multi-agent system that I designed and led from the
+          initial architecture to two accepted papers. It routes evidence along predefined paths
+          across defect detection, inspection-manual retrieval, definition-guided Spark SQL over
+          national bridge records, and condition scoring, and runs both locally and on AWS.
+        </p>
+        <div class="metrics">
+          <div><span class="num">437 / 437</span><span class="lbl">reported numbers grounded in execution records across 24 audited end-to-end tasks</span></div>
+          <div><span class="num">≈ 13%</span><span class="lbl">gain in defect-detection mAP after fixing a training–inference preprocessing mismatch</span></div>
+          <div><span class="num">1.7M</span><span class="lbl">national bridge records used to train the XGBoost condition classifier</span></div>
+        </div>
+        <ul class="findings">
+          <li>The mAP gap came from histogram equalization applied in training but not at inference; fixing it nearly matched performance on training-style images.</li>
+          <li>Adding VLM review raised precision but lowered F1, because it filtered out real defects.</li>
+          <li>The XGBoost classifier beat logistic-regression and random-forest baselines but generalized less well to unseen states.</li>
+          <li>In the audit, the remaining errors traced to model outputs (SQL queries returning the wrong rows, VLM review verdicts) rather than the routing code.</li>
+        </ul>
+        <p class="muted">
+          <strong>Original system (TRB paper).</strong> 91.36% end-to-end report score on a 50-task
+          benchmark, 94.0% text-to-SQL accuracy with routing (87.2% standalone), and 0.495 mAP@0.5
+          on a four-class bridge defect dataset.
+        </p>
+      </article>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <div class="grid">
       <article class="card">
-        <p class="eyebrow">Capstone · Sep 2026 – present</p>
+        <p class="eyebrow">Individual project · Fall 2026</p>
+        <h3>Multi-View Object Memory for State-Change Understanding</h3>
+        <p>A multi-view object memory that recognizes the same object across sessions and
+        viewpoints and records its state changes with visual evidence.</p>
+        <ul class="findings">
+          <li>Found that the VLM mistakes a change of viewpoint for a change of state. Choosing a comparable reference view cut its false alarms from <strong>50/90 to 11/90</strong>.</li>
+          <li>On self-collected photos, false alarms fell from <strong>62 to 3 of 74</strong>, with 6 of 7 real changes still caught.</li>
+          <li>Built a synthetic Blender drone–crane scene to probe visual grounding, and showed that Qwen2.5-VL-3B reported collision risk even with no image.</li>
+        </ul>
+        <p class="stack">DINOv3 · Qwen2.5-VL · VGGT / RoMa v2 · Blender</p>
+      </article>
+
+      <article class="card">
+        <p class="eyebrow">M.S. capstone · Ingestion and extraction lead · Team of three · Sep 2026 – present</p>
         <h3>Clinical Trial Site-Startup Packet Checker</h3>
-        <p>An auditable pipeline that validates clinical-trial startup packets: PDF/OCR processing,
-        LLM-based classification and extraction, and deterministic rule checks, with traceable
-        evidence and human review for uncertain cases. I own ingestion and extraction (hashing,
-        normalization, OCR, prompt design, schema validation) and help build test data and evaluation tools.</p>
-        <p class="stack">Python · LLMs · OCR</p>
+        <p>An auditable checker for clinical-trial site-startup packets that traces every finding
+        to page-level evidence and routes uncertain values to human review. I lead the ingestion
+        and extraction stage.</p>
+        <ul class="findings">
+          <li>Fine-tuned Qwen3.5-9B with LoRA into a handwriting reader the team adopted, cutting character error rate from <strong>9.40% to 7.79%</strong>.</li>
+          <li>Built a benchmark that degrades handwriting step by step, and showed that the tuned reader's confidence threshold stops holding at the hardest levels unless a second reader agrees.</li>
+        </ul>
+        <p class="stack">Python · Qwen3.5 · LoRA fine-tuning · OCR</p>
       </article>
+
       <article class="card">
-        <p class="eyebrow">MIX Lab, GMU · Sep 2026 – present</p>
-        <h3>UAV Prototyping</h3>
-        <p>Team-based drone prototyping covering control systems and hardware integration:
-        Arduino, servo PWM, ultrasonic sensing, and PID control, moving on to airframe
-        customization, assembly, and flight testing.</p>
-        <p class="stack">Arduino · PID control · Digital fabrication</p>
-      </article>
-      <article class="card">
-        <p class="eyebrow">Individual project · Spring 2026</p>
-        <h3>Ethical Risks of Civilian UAVs in the Low-Altitude Economy</h3>
-        <p>Analyzed ethical risks of civilian UAV deployment and compared regulatory frameworks in
-        China and the United States, identifying policy gaps and unresolved challenges.</p>
-        <p class="stack">UAV policy · Ethics</p>
-      </article>
-      <article class="card">
-        <p class="eyebrow">National Security Innovation Network · 2024 – 2025</p>
-        <h3>Redundant Schema Detection for Air Force Readiness Data</h3>
-        <p>Interviewed U.S. Air Force end users about data-integration problems, then built a
-        semantic-similarity prototype with GloVe embeddings and FAISS to find redundant table
-        schemas, tested on AWS-hosted datasets.</p>
-        <p class="stack">Python · Java · FAISS · AWS</p>
-      </article>
-      <article class="card">
-        <p class="eyebrow">TU Wien, Austria · Summer 2024</p>
-        <h3>Pixel-Art Game on Austrian Culture</h3>
-        <p>Led a four-person team building a Unity game with agile methods; created the pixel-art
-        assets and contributed gameplay programming.</p>
-        <p class="stack">Unity · C# · Aseprite</p>
-      </article>
-      <article class="card">
-        <p class="eyebrow">Secure Programming · Spring 2025</p>
-        <h3>AES Secure Transmit</h3>
-        <p>A client–server system for encrypted message transmission using AES symmetric encryption.</p>
-        <p class="stack">Security · Networking</p>
+        <p class="eyebrow">Individual project · Fall 2026</p>
+        <h3>Multi-Robot Data Recovery under Intermittent Communication</h3>
+        <p>A multi-robot simulator for post-disaster data recovery under battery, storage,
+        deadline, and communication limits.</p>
+        <ul class="findings">
+          <li>Trained multi-agent reinforcement learning (MAPPO) with a DP-verified safety mask that brought every robot back on time on <strong>100 unseen maps</strong>.</li>
+          <li>Found that communication added no measurable value for the learned policy, while data handoff helped rule-based teams only with small buffers, large maps, and long communication range.</li>
+        </ul>
+        <p class="stack">MAPPO · Multi-agent RL · Simulation</p>
       </article>
     </div>
   </section>
 
+  <section id="publications">
+    <h2>Publications &amp; Academic Service</h2>
+    <ol class="pubs">
+      <li>
+        <p><strong>Junjie Ma</strong> and Duoduo Liao. “Bridge Defect Scoper: Vertical Instantiation of
+        Multi-Agent Framework for Controlled and Traceable Bridge Assessment.”</p>
+        <p class="venue">Accepted for presentation at the 2027 Transportation Research Board (TRB)
+        Annual Meeting, Washington, DC. TRBAM-27-03768 · peer-reviewed · original system.</p>
+      </li>
+      <li>
+        <p><strong>Junjie Ma</strong> and Duoduo Liao. “Bridge Defect Scoper: Controlled and Traceable
+        Multi-Agent Bridge Assessment.”</p>
+        <p class="venue">Accepted at the Cross-AI Symposium 2026. CROSSAI-MMAI-2026-004 ·
+        double-blind reviewed · extended system.</p>
+      </li>
+    </ol>
+    <p class="service"><strong>Academic service.</strong> Reviewer, 2027 TRB Annual Meeting.</p>
+  </section>
+
+  <section id="projects">
+    <h2>Engineering &amp; Additional Projects</h2>
+    <div class="grid">
+      <article class="card">
+        <p class="eyebrow">MIX Lab, GMU · Fall 2026</p>
+        <h3>UAV Prototyping &amp; Hardware Integration</h3>
+        <p>In a team prototyping course, implemented UAV sensor and control subsystems (Arduino,
+        servo PWM, ultrasonic sensing, PID control) and completed airframe fabrication, assembly,
+        and flight testing.</p>
+        <p class="stack">Arduino · PID control · Digital fabrication</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Individual project · Summer 2026</p>
+        <h3>Disaster-Message Classification</h3>
+        <p>Compared fine-tuning, in-context learning, and an LLM-review cascade across 12
+        crisis-aid categories. Fine-tuned DistilBERT was the most accurate and about 4,000× faster
+        than the LLM, while adding LLM review made results worse.</p>
+        <p class="stack">DistilBERT · In-context learning · LLM cascades</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">NSIN · Student team lead · Sep 2024 – May 2025</p>
+        <h3>U.S. Air Force Data Integration</h3>
+        <p>Led a six-person team supervised by an industry sponsor. Interviewed U.S. Air Force users
+        to scope the detection of redundant schemas across data sources, set up PostgreSQL, and
+        built a Dockerized Java/JDBC collector that extracts table and column metadata for the
+        team's similarity model. The pipeline was delivered for review by a U.S. military office.</p>
+        <p class="stack">Java · JDBC · PostgreSQL · Docker</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Individual project · Spring 2026</p>
+        <h3>Ethical &amp; Regulatory Risks of Civilian UAVs in the Low-Altitude Economy</h3>
+        <p>Compared Chinese and U.S. governance of AI-driven UAVs, showing that airworthiness and
+        liability rules in both countries still assume a human in the loop, and proposed a
+        lifecycle risk framework based on the NIST AI RMF.</p>
+        <p class="stack">UAV policy · AI governance · NIST AI RMF</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">TU Wien, Austria · Jun – Jul 2024</p>
+        <h3>Study Abroad: Software Engineering in Austria</h3>
+        <p>Led a four-member agile team developing a Unity/C# pixel-art game incorporating Austrian
+        cultural elements, contributing gameplay programming and custom Aseprite visual assets.</p>
+        <p class="stack">Unity · C# · Aseprite</p>
+      </article>
+    </div>
+    <p class="service"><strong>Activities.</strong> Member, Drone Workshop &amp; Robotics Seminar, George Mason University (2026).</p>
+  </section>
+
   <section id="experience">
-    <h2>Experience</h2>
+    <h2>Industry Experience</h2>
     <ol class="timeline">
       <li>
         <div class="when">Dec 2024 – Jan 2025</div>
         <div>
-          <h3>Huize Holding (NASDAQ: HUIZ)</h3>
-          <p class="sub">Intern, R&amp;D Middle-Platform Team · Chengdu</p>
-          <p>Worked with shared-service architecture and enterprise databases; supported an external compliance review and software releases.</p>
+          <h3>Huize Holding Limited (NASDAQ: HUIZ)</h3>
+          <p class="sub">Intern, R&amp;D Middle-Platform Team · Chengdu, China</p>
+          <p>Analyzed the relational database schemas that support shared business services.</p>
         </div>
       </li>
       <li>
         <div class="when">Feb 2022 – Aug 2022</div>
         <div>
-          <h3>PwC</h3>
-          <p class="sub">Intern, Cloud Services – Digital &amp; Consulting, AI Team · Shanghai</p>
-          <p>Built an RPA information-gathering tool and helped develop and test a Python predictive model for the medical field using human-in-the-loop refinement.</p>
+          <h3>PwC US (PricewaterhouseCoopers)</h3>
+          <p class="sub">Intern, Cloud Services – Digital &amp; Consulting (AI Team) · Shanghai, China</p>
+          <p>Built a robotic process automation (RPA) pipeline for data extraction and cleaning, and helped develop and test Python software for healthcare prediction, incorporating feedback from domain experts.</p>
         </div>
       </li>
     </ol>
@@ -168,27 +232,29 @@
     <h2 class="sub-h">Education</h2>
     <ol class="timeline">
       <li>
-        <div class="when">2025 – Dec 2026 (expected)</div>
+        <div class="when">Sep 2025 – Dec 2026 (expected)</div>
         <div>
           <h3>M.S. in Artificial Intelligence</h3>
-          <p class="sub">George Mason University, Fairfax, VA</p>
+          <p class="sub">George Mason University, Fairfax, VA · GPA 3.95 / 4.00</p>
+          <p class="course">Selected coursework: Machine Learning for AI, Deep Learning for AI, Applied Deep Learning, Planning and Decision Making for Intelligent Agents, NLP with Deep Learning, AI Systems and Pipelines, AI-Driven Big Data Essentials.</p>
         </div>
       </li>
       <li>
-        <div class="when">Jul 2025</div>
+        <div class="when">Aug 2025</div>
         <div>
           <h3>B.S. in Computer Science</h3>
-          <p class="sub">George Mason University, Fairfax, VA</p>
+          <p class="sub">George Mason University, Fairfax, VA · Dean's List (Fall 2023)</p>
+          <p class="course">Selected coursework: Computer Graphics, Operating Systems, Computer Networking, Software Engineering.</p>
         </div>
       </li>
     </ol>
 
     <h2 class="sub-h">Skills</h2>
     <dl class="skills">
-      <dt>AI</dt><dd>AI agents and agent harnesses, multi-agent systems, computer vision, RAG, text-to-SQL, RPA</dd>
-      <dt>Languages</dt><dd>Python, Java, JavaScript, C, C++, C#, MATLAB</dd>
-      <dt>Tools</dt><dd>AWS, Databricks, Docker, GitHub, Unity, Blender</dd>
-      <dt>Hardware</dt><dd>Arduino, 3D printing, digital fabrication</dd>
+      <dt>AI &amp; ML</dt><dd>Computer vision (YOLO, DINOv3, VGGT, RoMa v2), VLMs and LLMs (Qwen2.5-VL, Qwen3.5, BERT, LoRA fine-tuning), RAG, multi-agent systems, multi-agent reinforcement learning (MAPPO), PyTorch, XGBoost, scikit-learn, FAISS, LangChain, OCR, RPA</dd>
+      <dt>Languages</dt><dd>Python, SQL (Spark SQL, PostgreSQL), Java, C, C++, C#, JavaScript, MATLAB</dd>
+      <dt>Systems</dt><dd>HPC / GPU cluster (A100), Databricks, AWS (S3), Docker, Git/GitHub, Unity, Blender</dd>
+      <dt>Hardware</dt><dd>Arduino, PID control, 3D printing and digital fabrication</dd>
     </dl>
   </section>
 
@@ -196,11 +262,12 @@
     <h2>Contact</h2>
     <p>I'm happy to talk about research, Ph.D. opportunities, or collaboration.</p>
     <p><a href="mailto:jma21@gmu.edu">jma21@gmu.edu</a></p>
+    <p class="muted">Fairfax, VA</p>
   </section>
 </main>
 
 <footer class="site-footer">
-  <p>© 2026 Junjie Ma · Last updated November 2026</p>
+  <p>© 2026 Junjie Ma · Last updated December 2026</p>
 </footer>
 </body>
 </html>
