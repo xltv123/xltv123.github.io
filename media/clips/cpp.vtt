@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:05.970
+In a grid game, moving in two directions at once
+can give diagonal motion an unfair advantage.
+
+00:00:06.010 --> 00:00:11.970
+Sweeping Time normalizes the direction vector and
+scales movement by elapsed time to keep speeds
+equal.
+
+00:00:12.010 --> 00:00:17.970
+In ACS, each door record identifies the next room
+and the entrance where the player arrives.
+
+00:00:18.010 --> 00:00:23.970
+A scan searches a five-by-five area. Visibility
+flags, scan limits and cooldowns control which
+clues appear.

@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:05.970
+After a flood, how can a system identify what
+people need from a short message?
+
+00:00:06.010 --> 00:00:11.970
+This project compared three ways to classify
+messages across twelve categories of crisis aid.
+
+00:00:12.010 --> 00:00:17.970
+Here, a request for drinking water illustrates
+how a proposed label goes through a second
+review.
+
+00:00:18.010 --> 00:00:23.970
+DistilBERT edged ahead on macro F1. BERT matched
+more label sets exactly.

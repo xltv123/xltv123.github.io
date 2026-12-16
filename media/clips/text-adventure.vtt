@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:05.970
+The C++ parser converts text to lowercase, then
+separates the command from its optional target.
+
+00:00:06.010 --> 00:00:11.970
+Each look updates the game state. In this
+example, two looks unlock a new command.
+
+00:00:12.010 --> 00:00:17.970
+On the third action, LIGHT TOWER turns on the
+beacon and ends the game.
+
+00:00:18.010 --> 00:00:23.970
+Another run ends at dawn after three waits. The
+game also caps each run at 20 actions.

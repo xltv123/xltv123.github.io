@@ -1,0 +1,17 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:05.970
+A C++ struct holds each character’s stats. A
+fixed array gives each character two skill slots.
+
+00:00:06.010 --> 00:00:11.970
+Speed sets the turn order. Amber moves first with
+a speed of 9, ahead of Cobalt at 6.
+
+00:00:12.010 --> 00:00:17.970
+Mend costs 3 magic points. Its 5-point heal
+restores just 2 HP because health caps at 10.
+
+00:00:18.010 --> 00:00:23.970
+Cobalt’s Pulse leaves Amber at 8 HP. Both stay in
+play, but Amber lacks the MP to heal again.

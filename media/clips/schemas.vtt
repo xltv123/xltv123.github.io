@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:05.970
+Across separate databases, different column names
+can hide the same idea and make duplication
+difficult to spot.
+
+00:00:06.010 --> 00:00:11.970
+A Java collector uses JDBC to gather table and
+column names from a simulated environment.
+
+00:00:12.010 --> 00:00:17.970
+GloVe represents the names as vectors, and FAISS
+searches for nearby candidates for review.
+
+00:00:18.010 --> 00:00:23.970
+Our six-person team built the prototype, and
+Docker lets reviewers run it with one command.

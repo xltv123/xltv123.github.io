@@ -1,0 +1,18 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:05.970
+How does a drone turn a sensor reading into a
+physical adjustment?
+
+00:00:06.010 --> 00:00:11.970
+An ultrasonic sensor sends a pulse. The time it
+takes the echo to return gives the distance.
+
+00:00:12.010 --> 00:00:17.970
+The controller uses the error to adjust a servo.
+Pulse width sets the angle in this example.
+
+00:00:18.010 --> 00:00:23.970
+My work covered sensing and control. Our team
+fabricated the airframe, assembled it and ran
+flight tests.

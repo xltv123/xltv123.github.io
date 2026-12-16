@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.370 --> 00:00:01.430
+Suppose someone asks
+
+00:00:01.430 --> 00:00:04.780
+which bridges have a substructure rated serious
+or worse.
+
+00:00:05.412 --> 00:00:08.322
+In one call, the planning agent creates a SQL
+task
+
+00:00:08.322 --> 00:00:10.232
+and queries the definition of “serious.”
+
+00:00:10.662 --> 00:00:12.682
+The knowledge retrieval agent returns code 3
+
+00:00:12.682 --> 00:00:15.102
+from the Coding Guide, along with its source.
+
+00:00:15.360 --> 00:00:18.220
+So “serious or worse” means 3 or below.
+
+00:00:18.860 --> 00:00:21.880
+Only then does the SQL agent run a read-only
+query.
+
+00:00:22.578 --> 00:00:24.588
+Finally, the report agent writes the answer
+
+00:00:24.588 --> 00:00:25.818
+and cites the record ID.

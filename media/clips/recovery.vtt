@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.010 --> 00:00:05.970
+Two robots search for data, but only packets
+uploaded at base count toward their score.
+
+00:00:06.010 --> 00:00:11.970
+When radio contact drops, a robot may remember
+its teammate in the wrong place.
+
+00:00:12.010 --> 00:00:17.970
+Before accepting a transfer, the receiver checks
+for enough time to return and upload every
+packet.
+
+00:00:18.010 --> 00:00:23.970
+Across 100 unseen maps, both robots returned and
+uploaded everything they carried with the full
+check.
