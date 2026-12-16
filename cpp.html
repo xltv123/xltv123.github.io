@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sweeping Time &amp; ACS | Junjie Ma</title><meta name="description" content="Two C++ games explore fair movement and limited visibility. One keeps diagonal speed in check. The other reveals clues within a short scan range.">
+<link rel="icon" type="image/jpeg" href="art/jm-crest.jpg"><link rel="stylesheet" href="style.css"><script defer src="labs/cpp.js"></script><script defer src="site.js"></script><link rel="canonical" href="https://xltv123.github.io/cpp.html"><meta property="og:url" content="https://xltv123.github.io/cpp.html"><meta property="og:type" content="website"><meta property="og:title" content="Sweeping Time &amp; ACS | Junjie Ma"><meta property="og:description" content="Two C++ games explore fair movement and limited visibility. One keeps diagonal speed in check. The other reveals clues within a short scan range."><meta property="og:site_name" content="Junjie Ma"><meta property="og:image" content="https://xltv123.github.io/art/jm-crest.jpg"><meta property="og:image:alt" content="Junjie Ma’s JM crest"><meta name="twitter:card" content="summary"><link rel="stylesheet" href="proof.css"><script defer src="proof.js"></script></head>
+<body id="top"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap bar"><a class="logo" href="index.html" aria-label="Junjie Ma home"><img width="56" height="56" src="art/jm-crest.jpg" alt=""><span class="wordmark">Junjie Ma</span></a><a hidden class="crumb" href="#top">Sweeping Time &amp; ACS</a>
+<button class="menu" aria-controls="nav" aria-expanded="false">Menu <span>☰</span></button>
+<nav id="nav"><a href="index.html#about">About</a><a href="research.html">Research</a><a href="projects.html" aria-current="page">Projects</a><a href="skills.html">Skills</a><a href="index.html#publications">Publications</a><a href="index.html#experience">Experience</a><a href="#contact">Contact <span>↘</span></a></nav></div></header>
+<main id="main" class="wrap"><article class="detail">
+    <div class="topline"><a href="projects.html#cpp">← Projects</a><span>Engineering · C++</span></div>
+    <h1>Sweeping Time &amp; ACS</h1><p class="intro">Two C++ games explore fair movement and limited visibility. One keeps diagonal speed in check. The other reveals clues within a short scan range.</p>
+    <div class="role">C++ development</div>
+    <div class="stack">C++ · STL · SDL2 · Visual Studio</div><div class="ctas media-links"><a href="#source-material">Recording &amp; tests ↓</a><a class="short-link" aria-label="Play Sweeping Time &amp; ACS, 0:24" data-video="clip-cpp" href="media/clips/cpp.mp4"><span class="start">Watch the short</span> <time>0:24</time></a><dialog id="clip-cpp" aria-labelledby="title-cpp">
+    <div class="dbar"><strong id="title-cpp">Sweeping Time &amp; ACS</strong><form method="dialog"><button aria-label="Close video" autofocus>Close ×</button></form></div>
+    <video controls playsinline preload="none" src="media/clips/cpp.mp4" aria-label="Sweeping Time &amp; ACS">
+    <track src="data:text/vtt;base64,V0VCVlRUDQoNCjAwOjAwOjAwLjAxMCAtLT4gMDA6MDA6MDUuOTcwDQpJbiBhIGdyaWQgZ2FtZSwgbW92aW5nIGluIHR3byBkaXJlY3Rpb25zIGF0IG9uY2UNCmNhbiBnaXZlIGRpYWdvbmFsIG1vdGlvbiBhbiB1bmZhaXIgYWR2YW50YWdlLg0KDQowMDowMDowNi4wMTAgLS0+IDAwOjAwOjExLjk3MA0KU3dlZXBpbmcgVGltZSBub3JtYWxpemVzIHRoZSBkaXJlY3Rpb24gdmVjdG9yIGFuZA0Kc2NhbGVzIG1vdmVtZW50IGJ5IGVsYXBzZWQgdGltZSB0byBrZWVwIHNwZWVkcw0KZXF1YWwuDQoNCjAwOjAwOjEyLjAxMCAtLT4gMDA6MDA6MTcuOTcwDQpJbiBBQ1MsIGVhY2ggZG9vciByZWNvcmQgaWRlbnRpZmllcyB0aGUgbmV4dCByb29tDQphbmQgdGhlIGVudHJhbmNlIHdoZXJlIHRoZSBwbGF5ZXIgYXJyaXZlcy4NCg0KMDA6MDA6MTguMDEwIC0tPiAwMDowMDoyMy45NzANCkEgc2NhbiBzZWFyY2hlcyBhIGZpdmUtYnktZml2ZSBhcmVhLiBWaXNpYmlsaXR5DQpmbGFncywgc2NhbiBsaW1pdHMgYW5kIGNvb2xkb3ducyBjb250cm9sIHdoaWNoDQpjbHVlcyBhcHBlYXIuDQo=" kind="captions" label="English" srclang="en"></video>
+    <div class="dbar"><span>Recreated gameplay mechanics · English captions</span><a href="media/clips/cpp.mp4" download>Download MP4 ↓</a></div></dialog><a href="#interactive">Try the demo ↓</a><a href="#example">Code example ↓</a></div>
+    <details class="transcript"><summary>Read the short video transcript</summary><ol><li><a href="media/clips/cpp.mp4#t=0" data-video="clip-cpp" data-time="0"><time>0:00</time><span>In a grid game, moving in two directions at once can give diagonal motion an unfair advantage.</span></a></li><li><a href="media/clips/cpp.mp4#t=6" data-video="clip-cpp" data-time="6"><time>0:06</time><span>Sweeping Time normalizes the direction vector and scales movement by elapsed time to keep speeds equal.</span></a></li><li><a href="media/clips/cpp.mp4#t=12" data-video="clip-cpp" data-time="12"><time>0:12</time><span>In ACS, each door record identifies the next room and the entrance where the player arrives.</span></a></li><li><a href="media/clips/cpp.mp4#t=18" data-video="clip-cpp" data-time="18"><time>0:18</time><span>A scan searches a five-by-five area. Visibility flags, scan limits and cooldowns control which clues appear.</span></a></li></ol><a href="media/clips/cpp.vtt" download>English captions (.vtt) ↓</a></details><div class="anchor-pair"><span id="sweeping-time"></span><span id="acs"></span></div><section id="source-material" class="archive-proof" aria-labelledby="case-title"><div class="label">C++17 · Recording and test results</div><h2 id="case-title">How does a command reach the screen?</h2><p>Start the recording or jump to Turn. The camera follows the player while the floor slides in the opposite direction.</p><div class="rx-screen rx-motion"><div class="rx-bar"><b>Sweeping Time</b><span>SDL2 · Recorded build · 3 s</span></div><video controls muted playsinline preload="metadata" src="media/movement.mp4" width="960" height="540" aria-label="Silent recording of the SDL2 build. The central character moves right, then down."></video><div class="rx-notice"><div class="rx-seek"><span data-rx-frame aria-live="off">90 frames · 30 fps</span><div role="group" aria-label="Jump to a recorded frame"><button type="button" data-jump-frame="0" aria-label="Pause at frame 0">Start</button><button type="button" data-jump-frame="45" aria-label="Pause at frame 45">Turn</button><button type="button" data-jump-frame="60" aria-label="Pause at frame 60">02 s</button><button type="button" data-jump-frame="89" aria-label="Pause at frame 89">End</button></div></div><p>Watch the floor move beneath the player. Scripted input switches from right to down at frame 45. This crop shows the original SDL2 software render.</p></div></div><div class="rx-run-copy"><h3>What changed after 90 frames?</h3><p>A separate Clang 23.1.8 test called the movement function at 10 units per second. It supplied vector operations and a tile check. The coordinates below come from that test, independent of the camera in the recording.</p><div class="e-trace"><span><b>15, 0</b>After 45 frames moving right.</span><span><b>15, 15</b>After another 45 frames moving down.</span><span><b>15, 15</b>The blocked tile prevented another move.</span></div><p>A diagonal step measured 0.707 on each axis and 1.00 in total. The teaching example further down uses seven tiles per second. Disabling normalization there changes the diagonal distance from 7.00 to 9.90 tiles in one second.</p></div><div class="rx-run-copy" id="room-load"><div class="label">ACS · File input</div><h3>What survives a room load?</h3><p>The loader reads the map and description into separate vectors. Change just the middle row of a test map and compare the two checks.</p><div class="rx-screen "><div class="rx-bar"><b>ACS</b><span>Compiled function · room_ini</span></div><div data-rx-steps><div role="group" aria-label="Compare the two recorded map checks" class="rx-pick"><button type="button" data-rx-pick="0" aria-pressed="true">Original fixture</button><button type="button" data-rx-pick="1" aria-pressed="false">Changed map</button></div><div aria-live="polite"><div class="rx-state" data-rx-step="0"><div class="rx-map-wrap"><div class="rx-map" aria-hidden="true"><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="end">S</i><i class="empty"></i><i class="end">E</i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i></div><div><span>Middle row</span><code>#S.E#</code><p>S and E mark the two ends of a short corridor.</p></div></div><div class="rx-log"><div>Clang 23.1.8 · C++17<b>Exit 0</b></div><p class="result-copy">Loaded one room with three map rows and one line of description.</p></div></div><div class="rx-state" data-rx-step="1" hidden><div class="rx-map-wrap"><div class="rx-map" aria-hidden="true"><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i><i class="wall"></i></div><div><span>Middle row</span><code>#...#</code><p>The test expects a start and exit. Only the copy of the map changed.</p></div></div><div class="rx-log"><div>Clang 23.1.8 · C++17<b>Exit 2</b></div><p class="result-copy">The room loaded, but the middle row differed from the test fixture.</p></div></div></div></div><div class="rx-notice"><p>The loader adds one room. The test compares its contents with the expected map. Exit 2 is a deliberate mismatch in that comparison.</p></div></div></div><div class="ctas"><a href="#interactive">Try the game mechanics →</a><a href="#example">Open the teaching example →</a></div></section><section class="interactive" id="interactive" aria-labelledby="challenge">
+    <div class="label">Browser recreation · Two C++ projects</div><h2 id="challenge">Should a diagonal move be faster?</h2>
+    <p class="guide">Compare raw and normalized movement over the same time. Switch to ACS and scan the grid for hidden clues.</p><div id="lab"><noscript>Enable JavaScript to try this example. The short video and project notes are also available.</noscript></div></section><section class="method" id="method"><h2>How it works</h2><ol><li><span>01</span><h3>Read input</h3><p>Sweeping Time combines the active directions into a movement vector. A diagonal input has a greater length than a single-axis input.</p></li><li><span>02</span><h3>Update the state</h3><p>Normalizing the vector keeps the speed constant. The game checks the destination against a flat grid before applying a move.</p></li><li><span>03</span><h3>Render the frame</h3><p>SDL2 draws the new state. Reusing textures keeps repeated loads out of the main loop.</p></li></ol></section><section id="example" class="source">
+    <div class="label">Run locally · Teaching example</div><h2>What changes when a direction has two components?</h2>
+    <p>Expect 7.00 tiles on either path at normalized speed, then 9.90 tiles on the raw diagonal. The program also checks a map scan, a parsed command and a turn with insufficient mana.</p>
+    <p class="source-note">This standalone example was written with AI for this portfolio. The original project code and research data remain separate.</p>
+    <div class="terminal"><div><span>C++17 · Standard library · No game assets required</span><a href="examples/game_systems.cpp" download>game_systems.cpp ↓</a></div>
+    <pre tabindex="0" aria-label="Commands to run in the download folder"><code>g++ -std=c++17 -Wall -Wextra -pedantic game_systems.cpp -o games
+./games
+./games --raw</code></pre></div>
+    <details><summary>Read the complete example</summary><pre tabindex="0" aria-label="Example source file"><code>// Four game mechanics in C++17
+// This teaching example was written by the AI assistant for the portfolio.
+// It is separate from Junjie Ma&#x27;s original game code. Maps, characters and
+// numbers below are illustrative. No SDL installation or assets are needed.
+//
+// g++ -std=c++17 -Wall -Wextra -pedantic game_systems.cpp -o games
+// ./games
+// ./games --raw
+// MSVC developer prompt: cl /std:c++17 /EHsc /W4 game_systems.cpp
+// game_systems.exe
+
+#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;cctype&gt;
+#include &lt;cmath&gt;
+#include &lt;cstddef&gt;
+#include &lt;iomanip&gt;
+#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;sstream&gt;
+#include &lt;stdexcept&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+// Keep checks active even in a release build compiled with -DNDEBUG.
+void check(bool ok, const char* message) {
+    if (!ok) throw std::runtime_error(message);
+}
+
+// Sweeping Time. One update per frame, one speed in tiles per second.
+struct Sprite {
+    virtual ~Sprite() = default;
+    virtual void update(double seconds) = 0;
+};
+
+struct Walker final : Sprite {
+    double vx, vy;
+    double x = 0, y = 0;
+
+    Walker(double dx, double dy, double speed, bool normalize) {
+        const double length = std::hypot(dx, dy);
+        const double scale = normalize &amp;&amp; length &gt; 0 ? speed / length : speed;
+        vx = dx * scale;
+        vy = dy * scale;
+    }
+
+    void update(double seconds) override {
+        x += vx * seconds;
+        y += vy * seconds;
+    }
+};
+
+double travel(double dx, double dy, int frames, bool normalize) {
+    Walker robot(dx, dy, 7.0, normalize);
+    Sprite&amp; actor = robot;
+    for (int i = 0; i &lt; frames; ++i) actor.update(1.0 / frames);
+    return std::hypot(robot.x, robot.y);
+}
+
+void movement(bool normalize) {
+    const double straight = travel(1, 0, 60, normalize);
+    const double diagonal = travel(1, 1, 60, normalize);
+    check(std::abs(straight - 7) &lt; 1e-9, &quot;Unexpected speed&quot;);
+    check(std::abs(diagonal - (normalize ? 7 : 7 * std::sqrt(2.0))) &lt; 1e-9, &quot;Diagonal&quot;);
+    check(std::abs(travel(1, 1, 30, normalize) - diagonal) &lt; 1e-9, &quot;Frame dependence&quot;);
+    check(travel(0, 0, 60, normalize) == 0, &quot;Idle drift&quot;);
+    std::cout &lt;&lt; &quot;Sweeping Time | &quot; &lt;&lt; (normalize ? &quot;normalized&quot; : &quot;raw&quot;)
+              &lt;&lt; &quot; | straight &quot; &lt;&lt; straight &lt;&lt; &quot;, diagonal &quot; &lt;&lt; diagonal &lt;&lt; &quot; tiles\n&quot;;
+}
+
+// ACS. Parse a rectangular ASCII room into a flat grid. &#x27;?&#x27; marks a clue.
+class Room {
+    int width = 0, height = 0;
+    std::vector&lt;char&gt; cells;
+
+public:
+    explicit Room(std::istream&amp; map) {
+        for (std::string line; std::getline(map, line); ) {
+            if (!line.empty() &amp;&amp; line.back() == &#x27;\r&#x27;) line.pop_back();
+            if (height == 0) width = static_cast&lt;int&gt;(line.size());
+            if (line.empty() || static_cast&lt;int&gt;(line.size()) != width)
+                throw std::invalid_argument(&quot;Uneven map&quot;);
+            cells.insert(cells.end(), line.begin(), line.end());
+            ++height;
+        }
+        if (height == 0) throw std::invalid_argument(&quot;Empty map&quot;);
+    }
+
+    char at(int x, int y) const {
+        if (x &lt; 0 || x &gt;= width || y &lt; 0 || y &gt;= height) return &#x27;#&#x27;;
+        return cells.at(y * width + x);
+    }
+
+    int visible(int x, int y) const {
+        int count = 0;
+        for (int dy = -2; dy &lt;= 2; ++dy)
+            for (int dx = -2; dx &lt;= 2; ++dx)
+                if (at(x + dx, y + dy) == &#x27;?&#x27;) ++count;
+        return count;
+    }
+};
+
+void exploration() {
+    std::istringstream map(&quot;########\n#..?...#\n#.....A#\n#....?.#\n########&quot;);
+    const Room room(map);
+    using Door = std::pair&lt;int, char&gt;;  // Room number and door identifier
+    const std::map&lt;Door, Door&gt; exits{{{1, &#x27;A&#x27;}, {2, &#x27;B&#x27;}}, {{2, &#x27;B&#x27;}, {1, &#x27;A&#x27;}}};
+    const Door next = exits.at({1, room.at(6, 2)});
+    check(room.at(-1, 0) == &#x27;#&#x27; &amp;&amp; room.at(9, 0) == &#x27;#&#x27;, &quot;Map bounds&quot;);
+    check(room.visible(1, 2) == 1 &amp;&amp; room.visible(3, 2) == 2, &quot;Scan range&quot;);
+    check(next == Door{2, &#x27;B&#x27;} &amp;&amp; exits.at(next) == Door{1, &#x27;A&#x27;}, &quot;Door link&quot;);
+    std::cout &lt;&lt; &quot;ACS | 5x5 scan &quot; &lt;&lt; room.visible(1, 2) &lt;&lt; &quot; -&gt; &quot; &lt;&lt; room.visible(3, 2)
+              &lt;&lt; &quot; clues | room &quot; &lt;&lt; next.first &lt;&lt; &quot;, entry &quot; &lt;&lt; next.second &lt;&lt; &#x27;\n&#x27;;
+}
+
+// Text Adventure. Tokenize first so a malformed command costs no turn.
+std::vector&lt;std::string&gt; parse(std::string line) {
+    for (char&amp; c : line)
+        c = static_cast&lt;char&gt;(std::tolower(static_cast&lt;unsigned char&gt;(c)));
+    std::istringstream input(line);
+    std::vector&lt;std::string&gt; words;
+    for (std::string word; input &gt;&gt; word; ) words.push_back(word);
+    return words;
+}
+
+bool observe(const std::string&amp; line, int&amp; turns) {
+    const auto words = parse(line);
+    if (turns &lt;= 0 || words.empty() || words.front() != &quot;look&quot;) return false;
+    if (words.size() &gt; 2 || (words.size() == 2 &amp;&amp; words[1] != &quot;map&quot;)) return false;
+    --turns;
+    return true;
+}
+
+void commands() {
+    int turns = 20;
+    check(!observe(&quot;&quot;, turns) &amp;&amp; !observe(&quot;look map again&quot;, turns), &quot;Unexpected command&quot;);
+    check(observe(&quot;  LOOK   Map &quot;, turns) &amp;&amp; turns == 19, &quot;Command parser&quot;);
+    std::cout &lt;&lt; &quot;Text Adventure | LOOK Map -&gt; look map | &quot; &lt;&lt; turns &lt;&lt; &quot; turns left\n&quot;;
+    while (turns &gt; 0) check(observe(&quot;look&quot;, turns), &quot;Optional argument&quot;);
+    check(!observe(&quot;look&quot;, turns) &amp;&amp; turns == 0, &quot;Turn limit&quot;);
+}
+
+// Text Battle. A friendly support round illustrates speed order and mana.
+struct Character {
+    std::string name;
+    int speed, mana, health;
+    std::array&lt;int, 2&gt; costs;
+};
+
+bool heal(Character&amp; actor, Character&amp; ally, std::size_t slot) {
+    if (slot &gt;= actor.costs.size() || actor.mana &lt; actor.costs[slot]) return false;
+    actor.mana -= actor.costs[slot];
+    ally.health = std::min(100, ally.health + 10);
+    return true;
+}
+
+void turn_order() {
+    Character sky{&quot;Sky&quot;, 4, 2, 96, {3, 5}};
+    Character sun{&quot;Sun&quot;, 8, 5, 83, {3, 5}};
+    std::array&lt;Character*, 2&gt; order{&amp;sky, &amp;sun};
+    std::stable_sort(order.begin(), order.end(), [](const Character* a, const Character* b) {
+        return a-&gt;speed &gt; b-&gt;speed;  // Ties preserve starting order.
+    });
+    Character&amp; first = *order[0];
+    Character&amp; second = *order[1];
+    check(first.name == &quot;Sun&quot;, &quot;Speed order&quot;);
+    check(!heal(first, second, 2) &amp;&amp; first.mana == 5, &quot;Skill slot&quot;);
+    check(heal(first, second, 1) &amp;&amp; sun.mana == 0 &amp;&amp; sky.health == 100, &quot;Capped heal&quot;);
+    check(!heal(second, first, 0) &amp;&amp; sky.mana == 2 &amp;&amp; sun.health == 83, &quot;Mana check&quot;);
+    std::cout &lt;&lt; &quot;Text Battle | &quot; &lt;&lt; first.name &lt;&lt; &quot; heals &quot; &lt;&lt; second.name
+              &lt;&lt; &quot; to &quot; &lt;&lt; sky.health &lt;&lt; &quot; | &quot; &lt;&lt; second.name &lt;&lt; &quot; lacks mana\n&quot;;
+}
+
+int main(int argc, char** argv) {
+    if (argc &gt; 2 || (argc == 2 &amp;&amp; std::string(argv[1]) != &quot;--raw&quot;)) {
+        std::cerr &lt;&lt; &quot;Usage: games [--raw]\n&quot;;
+        return 2;
+    }
+    try {
+        std::cout &lt;&lt; std::fixed &lt;&lt; std::setprecision(2);
+        movement(argc == 1);
+        exploration();
+        commands();
+        turn_order();
+        std::cout &lt;&lt; &quot;All four checks passed.\n&quot;;
+    } catch (const std::exception&amp; error) {
+        std::cerr &lt;&lt; &quot;Check failed: &quot; &lt;&lt; error.what() &lt;&lt; &#x27;\n&#x27;;
+        return 1;
+    }
+}
+</code></pre></details></section>
+    <section class="notes" id="notes"><h2>Project notes</h2><div class="note"><h3>Sweeping Time</h3><p>Separating input, state updates and rendering made it possible to normalize diagonal and straight-line movement. A flat 36 × 15 grid supported constant-time walkability checks, and caching reduced repeated texture loads.</p></div><div class="note"><h3>ACS</h3><p>The map explorer loads ASCII maps and connects five rooms through 24 door records. A scan examines a 5 × 5 neighborhood for clues while respecting visibility and cooldowns.</p></div><div class="note"><h3>Managing a frame budget</h3><p>Sweeping Time uses a Sprite base class with virtual update and draw methods for the player, enemies, items and interface elements. Movement scales with elapsed time. Eight enemies react to distance. A 1.5-second protection interval prevents a single contact from costing health on every frame. The game caches textures by file path and recycles three preallocated projectile slots after hits or timeouts to avoid repeated allocations.</p></div><div class="note"><h3>Connecting rooms in ACS</h3><p>The room loader uses std::ifstream to read the map and description line by line into separate C++ vectors. It adds the room to the world state. Each doorway points to a room and an entry ID, so two doors can lead to different entrances in the same room. Keeping map data separate from the scan logic makes a new layout easier to test.</p></div><div class="note"><h3>What the browser recreates</h3><p>The browser demos isolate two rules from the original C++ games. Compare the distance traveled in the same time, then test which clues fall within two tiles of the player on both axes. The new ACS map gives you five scans to find three clues.</p></div></section><div class="path-back"><span>Research path</span><a href="research.html#foundations">Engineering foundations <span>→</span></a></div><div class="related"><strong>Related skills</strong><a href="skills.html#cpp">C++</a><a href="skills.html#structures">Data structures</a><a href="skills.html#sdl">SDL2 &amp; rendering</a></div>
+    <div class="ctas onward"><a href="text-adventure.html">Next project &nbsp; Text Adventure →</a></div></article></main>
+<footer class="wrap" id="contact"><div><h2>Get in touch</h2><a class="email" href="mailto:junjiem21@gmail.com">junjiem21@gmail.com</a></div>
+<div class="social"><a href="https://github.com/xltv123">GitHub <span>↗</span></a><a href="https://www.linkedin.com/in/junjiema/">LinkedIn <span>↗</span></a></div><div class="base">© 2026 Junjie Ma<a href="#top">Back to top ↑</a></div></footer></body></html>
