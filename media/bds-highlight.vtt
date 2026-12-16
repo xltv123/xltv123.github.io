@@ -1,0 +1,68 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.150 line:8%
+Hello, everyone, and thank you for joining.
+
+00:00:02.150 --> 00:00:04.300 line:8%
+I am Junjie Ma from George Mason University.
+
+00:00:04.300 --> 00:00:07.250 line:8%
+Today, I will present Bridge Defect Scoper, or BDS,
+
+00:00:07.250 --> 00:00:11.000 line:8%
+a controlled and traceable multi-agent system
+for bridge assessment.
+
+00:00:11.000 --> 00:00:14.000 line:8%
+Bridge assessments require evidence from three sources.
+
+00:00:14.000 --> 00:00:17.150 line:8%
+Inventory records, inspection manuals and photographs.
+
+00:00:17.150 --> 00:00:20.500 line:8%
+At its high-confidence threshold,
+the detector is usually right.
+
+00:00:20.500 --> 00:00:23.550 line:8%
+Yet it catches only about a quarter of defects.
+
+00:00:23.550 --> 00:00:27.650 line:8%
+Detections below that threshold go to the VLM
+for review as candidates.
+
+00:00:27.650 --> 00:00:30.000 line:8%
+The review removes false positives,
+
+00:00:30.000 --> 00:00:33.050 line:8%
+but also rejects some real defects.
+
+00:00:33.050 --> 00:00:35.950 line:8%
+Next, the offline audit checks the process itself
+
+00:00:35.950 --> 00:00:38.850 line:8%
+from the saved records, with no model calls.
+
+00:00:38.850 --> 00:00:41.050 line:8%
+Every call followed its predefined route,
+
+00:00:41.050 --> 00:00:43.650 line:8%
+and every audited number traced back to the record.
+
+00:00:43.650 --> 00:00:45.600 line:8%
+Still, grounded does not mean correct.
+
+00:00:45.600 --> 00:00:49.000 line:8%
+In one ranking task, every number came
+from the returned rows,
+
+00:00:49.000 --> 00:00:52.750 line:8%
+yet the query broke a tie differently
+from the answer key.
+
+00:00:52.750 --> 00:00:55.950 line:8%
+So the routing worked, but what failed
+was model judgment
+
+00:00:55.950 --> 00:00:59.000 line:8%
+in VLM review and SQL row selection.
+
