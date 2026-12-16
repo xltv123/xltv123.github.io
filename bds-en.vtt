@@ -1,0 +1,83 @@
+WEBVTT
+
+00:00:00.340 --> 00:00:02.941
+How many cracks do you see in this photo?
+
+00:00:03.391 --> 00:00:06.063
+Bridge Defect Scoper marks three regions.
+
+00:00:06.203 --> 00:00:08.360
+But look at the two boxes in the middle.
+
+00:00:08.500 --> 00:00:10.637
+They could be parts of the same crack.
+
+00:00:11.087 --> 00:00:13.144
+Now look at the box on the right.
+
+00:00:13.284 --> 00:00:16.289
+The detector gave it a score of 61%,
+
+00:00:16.289 --> 00:00:18.645
+below the 70% threshold.
+
+00:00:18.795 --> 00:00:21.491
+A vision-language model
+took a second look.
+
+00:00:21.631 --> 00:00:25.383
+It found a dark, irregular
+line consistent with a crack.
+
+00:00:25.833 --> 00:00:29.704
+The report says what the photo can
+show, and what it leaves open.
+
+00:00:29.844 --> 00:00:31.455
+We can see cracking.
+
+00:00:31.455 --> 00:00:34.577
+We still need measurements
+to assess its severity.
+
+00:00:35.037 --> 00:00:37.598
+What if you want to check
+a number in a report?
+
+00:00:37.738 --> 00:00:41.815
+Take the Virginia bridges in
+this dataset built before 1950.
+
+00:00:41.955 --> 00:00:43.595
+How many were rated poor?
+
+00:00:44.045 --> 00:00:46.119
+The report says 28.
+
+00:00:46.119 --> 00:00:48.343
+Where did that number come from?
+
+00:00:48.493 --> 00:00:51.609
+Follow the reference to the
+row returned by the database.
+
+00:00:51.749 --> 00:00:53.895
+There is the count, 28.
+
+00:00:53.895 --> 00:00:57.143
+It applies only to the
+records in this query.
+
+00:00:57.603 --> 00:01:00.104
+Across 24 audited tasks,
+
+00:01:00.104 --> 00:01:05.169
+all 437 reported numbers could be
+traced back to execution records.
+
+00:01:05.629 --> 00:01:08.055
+That gives reviewers a
+way to check the answer,
+
+00:01:08.055 --> 00:01:10.370
+even when the system gets it wrong.
