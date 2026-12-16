@@ -532,3 +532,84 @@ nav{flex:none}
 .study-source p{max-width:78ch;margin:12px 0 18px}
 .study-source .ctas{gap:10px 20px}
 .study-source .ctas a:first-child{font-weight:700}
+
+
+#cross-ai{--ca-ink:#0d1f40;--ca-type:#354764;--ca-link:#1551ae;--ca-line:#d6e1f2;--ca-muted:#526681;scroll-margin-top:8px;color:var(--ca-ink);font:16px/1.6 'Segoe UI',Arial,sans-serif;text-align:left}
+#cross-ai *{box-sizing:border-box}
+#cross-ai .ca-label{color:var(--ca-link);font:600 13px/1.55 Consolas,monospace;letter-spacing:.065em;text-transform:uppercase;margin:0 0 9px}
+#cross-ai .ca-title{margin:0 0 26px;color:var(--ca-ink);font:normal clamp(30px,3.6vw,40px)/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.035em;text-wrap:balance}
+#cross-ai .ca-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,32px)}
+#cross-ai .ca-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--ca-line);border-radius:12px;background:white;overflow:hidden;padding:0;margin:0}
+#cross-ai .ca-card video{display:block;position:static;aspect-ratio:16/9;width:100%;height:auto;max-width:100%;object-fit:contain;background:#0d1f40;border:0;border-radius:0;margin:0}
+#cross-ai .ca-body{padding:clamp(16px,2vw,24px);display:flex;flex-direction:column;flex:1}
+#cross-ai .ca-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 12px}
+#cross-ai .ca-row h3{color:var(--ca-ink);font:normal clamp(23px,2.5vw,29px)/1.18 Georgia,'Times New Roman',serif;letter-spacing:-.03em;margin:0}
+#cross-ai .ca-time{font:14px/1.4 Consolas,monospace;color:var(--ca-muted);font-variant-numeric:tabular-nums}
+#cross-ai .ca-copy{font-size:16px;color:var(--ca-type);line-height:1.6;margin:12px 0 20px}
+#cross-ai .ca-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:auto 0 0;padding-top:13px;border-top:1px solid var(--ca-line);font-size:14px}
+#cross-ai a{font-weight:600;color:var(--ca-link);text-decoration:none}
+#cross-ai a:hover{text-decoration:underline;text-underline-offset:4px}
+#cross-ai :focus-visible{outline:3px solid #246ce2;outline-offset:3px}
+#cross-ai video:focus-visible{outline-offset:-3px}
+@media(max-width:780px){#cross-ai .ca-grid{grid-template-columns:1fr}#cross-ai .ca-title{margin-bottom:18px}}
+
+/* Conference clips on the Bridge Defect Scoper project page */
+#bds.card .ctas {gap: 10px 18px}
+#bds.card .ctas > a {white-space: nowrap}
+#bds.card .ctas > a[href$="#cross-ai"] {color: var(--blue); font-weight: 600}
+#cross-ai .ca-links a {display: inline-flex; align-items: center; min-height: 30px}
+@media (min-width: 591px) and (max-width: 1100px), (max-width: 540px) {
+  #bds.card .ctas {display: grid; grid-template-columns: repeat(2, max-content); gap: 9px 18px}
+}
+@media (max-width: 300px) {
+  #bds.card .ctas {grid-template-columns: minmax(0, 1fr)}
+}
+@media print {
+  #cross-ai video, #cross-ai .ca-links {display: none}
+}
+
+/* Portfolio heading scale */
+@media screen {
+  :root {
+    --heading-main: clamp(1.875rem, 1.6rem + 1.5vw, 2.875rem);
+    --heading-project: clamp(1.875rem, 1.6rem + 1.3vw, 2.75rem);
+    --heading-section: clamp(1.5625rem, 1.4rem + .71vw, 2rem);
+    --heading-detail: clamp(1.5rem, 1.375rem + .51vw, 1.8125rem);
+    --heading-card: clamp(1.375rem, 1.275rem + .4vw, 1.625rem);
+    --heading-small: clamp(1.25rem, 1.185rem + .3vw, 1.4375rem);
+  }
+
+  h1, .trail-head h1, .detail h1, .hero h1 {
+    font-size: var(--heading-main);
+    line-height: 1.15;
+    letter-spacing: -.032em;
+  }
+  .hero h1 {font-size: clamp(1.75rem, 1.425rem + 1.7vw, 2.875rem)}
+  .detail h1 {font-size: var(--heading-project)}
+
+  h2, .heading h2, body .rx-home .heading h2, .proof-title h2,
+  .path-chapter h2, #next-view h2, #path h2 {
+    font-size: var(--heading-section);
+    line-height: 1.19;
+    letter-spacing: -.025em;
+  }
+  .detail h2, .detail .interactive h2, body #cross-ai .ca-title {
+    font-size: var(--heading-detail);
+    line-height: 1.2;
+    letter-spacing: -.023em;
+  }
+
+  .card h3, .entry h3, .evidence h3 {
+    font-size: var(--heading-card);
+    line-height: 1.22;
+    letter-spacing: -.022em;
+  }
+  .tile h3, .path-line h3, .side-paths h3, .test-ideas > h3,
+  .programs, .metric h3, body .rx-run-copy h3, body #study-check h3,
+  body #cross-ai .ca-row h3 {
+    font-size: var(--heading-small);
+    line-height: 1.24;
+    letter-spacing: -.018em;
+  }
+}
+/* End portfolio heading scale */
