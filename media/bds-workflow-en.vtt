@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:01.127 --> 00:00:02.837
+Bridge Defect Scoper, or BDS,
+
+00:00:02.877 --> 00:00:05.957
+is a controlled, traceable multi-agent
+system for bridge assessment.
+
+00:00:07.178 --> 00:00:09.928
+BDS extends an existing multi-agent framework
+
+00:00:09.928 --> 00:00:11.068
+and keeps its three layers.
+
+00:00:11.210 --> 00:00:14.290
+One planning agent, four execution
+agents and a report agent.
+
+00:00:14.970 --> 00:00:16.030
+Suppose someone asks
+
+00:00:16.030 --> 00:00:19.380
+which bridges have a substructure
+rated serious or worse.
+
+00:00:20.012 --> 00:00:22.922
+In one call, the planning
+agent creates a SQL task
+
+00:00:22.922 --> 00:00:24.832
+and queries the definition of “serious.”
+
+00:00:25.262 --> 00:00:27.282
+The knowledge retrieval agent returns code 3
+
+00:00:27.282 --> 00:00:29.702
+from the Coding Guide, along with its source.
+
+00:00:29.960 --> 00:00:32.820
+So “serious or worse” means 3 or below.
+
+00:00:33.460 --> 00:00:36.480
+Only then does the SQL agent
+run a read-only query.
+
+00:00:37.178 --> 00:00:39.188
+Finally, the report agent writes the answer
+
+00:00:39.188 --> 00:00:40.418
+and cites the record ID.
+
+00:00:41.012 --> 00:00:43.182
+Each call sees only its routed evidence.
+
+00:00:43.182 --> 00:00:45.982
+All records are saved for offline auditing.
+
+00:00:46.762 --> 00:00:48.362
+First, an assessment has to combine
+
+00:00:48.362 --> 00:00:50.102
+photos, records and knowledge.
+
+00:00:50.803 --> 00:00:53.533
+The detector can already locate the defect,
+
+00:00:53.533 --> 00:00:56.113
+and the VLM can interpret the image.
+
+00:00:56.252 --> 00:00:59.372
+But the outputs need review
+before they enter the answer.
+
+00:00:59.678 --> 00:01:01.708
+So BDS adds a VLM review step
+
+00:01:01.708 --> 00:01:04.078
+as part of its specialized
+assessment capability.
+
+00:01:13.835 --> 00:01:16.075
+Code decides what evidence each agent sees.
+
+00:01:16.303 --> 00:01:18.143
+Definitions come with their sources,
+
+00:01:18.143 --> 00:01:21.643
+and every reported number can be
+checked against the execution record.
+
+00:01:22.053 --> 00:01:23.873
+Here’s the interface users see,
+
+00:01:23.873 --> 00:01:28.153
+with detections and VLM review on the left
+and source-linked findings on the right.
