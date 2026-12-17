@@ -68,7 +68,7 @@ window.jmTranslations={"Full presentation & highlights":"完整演讲与精华�
   lang=next;
   document.documentElement.lang=lang==='zh'?'zh-Hans':'en';
   if(choice){
-   choice.textContent=lang==='zh'?'EN':'中文';
+   choice.textContent=lang==='zh'?'中文':'EN';
    choice.setAttribute('aria-label',lang==='zh'?'Switch to English':'切换到中文');
    choice.setAttribute('title',lang==='zh'?'Switch to English':'切换到中文');
   }
