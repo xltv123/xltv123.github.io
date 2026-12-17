@@ -1,7 +1,54 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI Research &amp; Engineering | Junjie Ma</title><meta name="description" content="I build and test AI systems for robotic perception, memory and coordination under real-world constraints.">
-<link rel="icon" type="image/jpeg" href="art/jm-crest.jpg"><link rel="stylesheet" href="style.css"><script defer src="art/swarm.js"></script><script defer src="site.js"></script><script defer src="language.js?v=7c5a13e8"></script><style>
+<link rel="icon" type="image/jpeg" href="art/jm-crest.jpg"><link rel="stylesheet" href="style.css"><script defer src="art/swarm.js"></script><script defer src="site.js"></script><script defer src="language.js?v=3926f16c"></script><style>
+@media screen{
+ .hero{--intro-width:452px}
+ .hero>div:first-child{width:100%}
+ .hero .latest-talk,.hero .social#links,.hero .social.contact-links{width:min(100%,var(--intro-width))}
+ .hero .latest-talk{padding:14px 16px;gap:12px;line-height:1.4}
+ .hero .latest-talk>span:nth-child(2){flex:1;gap:5px}
+ .hero .latest-talk strong{font-size:15px}
+ .hero .latest-talk small{text-wrap:pretty}
+ .hero .talk-times{display:flex;flex-wrap:wrap;gap:3px 16px;font-weight:650;color:inherit}
+ .hero .latest-talk::after{
+   content:"";width:7px;height:7px;flex:none;
+   border:solid #4573ae;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:3px;
+ }
+ .hero .social#links{margin-top:16px;gap:12px;justify-content:space-between}
+ .hero #links>a{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+ .hero .social.contact-links{margin-top:10px;gap:0 22px}
+ .hero .contact-links a{display:inline-flex;align-items:center;gap:4px;min-height:34px}
+}
+@media screen and (min-width:841px) and (max-width:1080px){
+ .hero #links>a{font-size:14px}
+ .hero .reel-link{padding-inline:12px;gap:8px}
+ .hero .latest-talk{padding-inline:12px;gap:9px}
+ .hero .latest-talk::after{display:none}
+}
+@media screen and (min-width:841px) and (max-width:916px){
+ .hero .social#links{gap:8px}
+ .hero .reel-link{padding-inline:10px;gap:6px}
+}
+@media screen and (max-width:530px){
+ .hero .latest-talk{gap:9px;padding:12px}
+ .hero .latest-talk strong{font-size:14px}
+ .hero .latest-talk::after{display:none}
+ .hero .social#links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 0;margin-top:16px}
+ .hero #links>a{font-size:14px}
+ .hero #links .reel-link{grid-column:1/-1;gap:12px;font-size:15px}
+ .hero #links .rx-hero-link{position:relative}
+ .hero #links .rx-hero-link::before{content:"";position:absolute;left:0;top:14px;height:16px;border-left:1px solid #c8d9ee}
+ .hero .social.contact-links{justify-content:center;gap:0 clamp(14px,5vw,25px);margin-top:0}
+ .hero .contact-links a{min-height:40px}
+}
+@media screen and (max-width:359px){
+ .hero .latest-talk{padding:11px 10px;gap:7px}
+ .hero .latest-talk .talk-icon{width:17px;height:17px}
+ .hero .contact-links a{font-size:13px}
+}
+</style>
+<style>
 @media screen{
  .skill-bar{
    display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr)) auto;
@@ -68,7 +115,7 @@
 <button class="menu" aria-controls="nav" aria-expanded="false">Menu <span>☰</span></button>
 <nav id="nav"><a href="index.html#about">About</a><a href="research.html">Research</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a href="index.html#publications">Publications</a><a href="index.html#experience">Experience</a><a href="#contact">Contact <span>↘</span></a></nav><button type="button" id="language-toggle" class="language-toggle" hidden aria-label="切换到中文">中文</button></div></header>
 <main id="main" class="wrap"><section class="hero" id="about"><div><div class="focus">Computer vision · Multi-agent systems</div>
-<h1>Robotics <em>&amp;</em> Applied AI</h1><p>I build and test AI systems for robotic perception, memory and coordination under real-world constraints.</p><a class="latest-talk" href="bds.html#cross-ai"><span class="talk-icon" aria-hidden="true"></span><span><strong>IEEE BigData 2026 · MMAI Workshop</strong><small><span>Bridge Defect Scoper ·</span> <span>Cross-AI Symposium · Dec 16</span></small><small style="display:flex;flex-wrap:wrap;gap:3px 14px;font-weight:650;color:inherit"><span>Full talk + Q&amp;A excerpts · 7:56</span> <span>Highlights · 0:59</span></small></span></a><div class="social" id="links"><a class="browse reel-link" href="media/reel.mp4" data-video="reel" aria-label="Play one-minute project overview"><span class="start">Watch highlights</span><time>1:00</time></a><a class="jump-work" href="#research">Explore projects</a><a class="rx-hero-link" href="#runs">See code run</a></div>
+<h1>Robotics <em>&amp;</em> Applied AI</h1><p>I build and test AI systems for robotic perception, memory and coordination under real-world constraints.</p><a class="latest-talk" href="bds.html#cross-ai"><span class="talk-icon" aria-hidden="true"></span><span><strong>IEEE BigData 2026 · MMAI Workshop</strong><small><span>Bridge Defect Scoper ·</span> <span>Cross-AI Symposium · Dec 16</span></small><small class="talk-times"><span>Full talk + Q&amp;A excerpts · 7:56</span> <span>Highlights · 0:59</span></small></span></a><div class="social" id="links"><a class="browse reel-link" href="media/reel.mp4" data-video="reel" aria-label="Play one-minute project overview"><span class="start">Project overview</span><time datetime="PT1M">1:00</time></a><a class="jump-work" href="#research">Explore projects</a><a class="rx-hero-link" href="#runs">See code run</a></div>
 <div class="social contact-links"><a href="https://github.com/xltv123">GitHub <span>↗</span></a><a href="https://www.linkedin.com/in/junjiema/">LinkedIn <span>↗</span></a><a href="mailto:junjiem21@gmail.com">Email <span>↗</span></a></div><dialog id="reel" aria-labelledby="reel-title">
     <div class="dbar"><strong id="reel-title">Robotics &amp; Applied AI · Selected work</strong><form method="dialog"><button aria-label="Close video" autofocus>Close ×</button></form></div>
     <video controls playsinline preload="none" src="media/reel.mp4" aria-label="A minute of selected projects">
