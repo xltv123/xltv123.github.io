@@ -138,7 +138,7 @@ if(search){
    const query=search.value.trim().toLowerCase().split(/\s+/);
    try{history.replaceState({tag,term:search.value},'')}catch{}
    for(const a of items){
-     a.hidden=!((!tag||a.dataset.tags.split('|').includes(tag))&&query.every(word=>projectTerm(a.dataset.keywords.toLowerCase(),word)));
+     a.hidden=!((!tag||a.dataset.tags.split('|').includes(tag))&&query.every(word=>projectTerm(a.dataset.keywords.toLowerCase(),word)||(/[\u3400-\u9fff]/.test(word)&&a.textContent.toLowerCase().includes(word))));
      if(!a.hidden)n++;
    }
    for(const b of filters)b.setAttribute('aria-pressed',String(tag===b.dataset.tag));
