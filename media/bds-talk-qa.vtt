@@ -1,0 +1,529 @@
+WEBVTT
+
+00:00:01.100 --> 00:00:03.150
+Hello, everyone,
+and thank you for joining.
+
+00:00:03.150 --> 00:00:05.250
+I'm Junjie Ma
+from George Mason University.
+
+00:00:05.250 --> 00:00:08.180
+Today I will present
+Bridge Defect Scoper, or BDS,
+
+00:00:08.180 --> 00:00:11.550
+a controlled and traceable
+multi-agent system for bridge assessment.
+
+00:00:12.300 --> 00:00:15.280
+Bridge assessment requires evidence
+from three sources.
+
+00:00:15.280 --> 00:00:18.600
+Inventory records,
+inspection manuals and photographs.
+
+00:00:18.600 --> 00:00:21.010
+Numerical claims
+must be grounded in records,
+
+00:00:21.010 --> 00:00:23.700
+and findings must be traceable
+to their sources.
+
+00:00:23.700 --> 00:00:26.350
+Existing multi-agent frameworks,
+object detectors,
+
+00:00:26.350 --> 00:00:29.550
+and vision-language models
+each cover part of this.
+
+00:00:29.550 --> 00:00:31.330
+But meeting all four requirements
+
+00:00:31.330 --> 00:00:33.800
+makes a full assessment more challenging.
+
+00:00:33.800 --> 00:00:36.450
+The key difference here is terminology.
+
+00:00:36.450 --> 00:00:38.250
+To find bridges in serious condition,
+
+00:00:38.250 --> 00:00:40.720
+a system has to know
+that “serious” means code 3.
+
+00:00:40.720 --> 00:00:44.180
+That definition is in the Federal Highway
+Administration's Coding Guide,
+
+00:00:44.180 --> 00:00:45.800
+not in the database.
+
+00:00:45.800 --> 00:00:47.550
+So BDS brings those manuals together
+
+00:00:47.550 --> 00:00:49.600
+with inspection records and photos.
+
+00:00:50.750 --> 00:00:52.950
+Related work falls into three lines,
+
+00:00:52.950 --> 00:00:55.720
+each leading to one BDS contribution.
+
+00:00:55.720 --> 00:00:57.450
+First is agent orchestration.
+
+00:00:57.450 --> 00:01:00.850
+Standard multi-agent systems
+route questions through prompts.
+
+00:01:00.850 --> 00:01:03.980
+In our setting, the code also limits
+each call's evidence,
+
+00:01:03.980 --> 00:01:06.430
+and the numbers have to be checkable.
+
+00:01:06.430 --> 00:01:10.100
+Second is visual inspection
+and condition assessment.
+
+00:01:10.100 --> 00:01:14.920
+In prior work, detection or
+image interpretation is the final output.
+
+00:01:14.920 --> 00:01:17.900
+BDS instead reviews
+each detection with a VLM
+
+00:01:17.900 --> 00:01:21.700
+and runs a current-condition classifier
+within question answering.
+
+00:01:21.700 --> 00:01:23.820
+Third is structured querying.
+
+00:01:23.820 --> 00:01:26.420
+Current text-to-SQL methods
+include domain knowledge,
+
+00:01:26.420 --> 00:01:29.940
+but here that knowledge must come
+from the manual with a clear source.
+
+00:01:30.650 --> 00:01:34.050
+To put this together, BDS extends
+an existing multi-agent framework
+
+00:01:34.050 --> 00:01:35.500
+and keeps its three layers.
+
+00:01:35.500 --> 00:01:39.350
+One planning agent,
+four execution agents and a report agent.
+
+00:01:39.350 --> 00:01:41.750
+To control evidence,
+we call agents directly
+
+00:01:41.750 --> 00:01:44.000
+rather than using A2A or MCP.
+
+00:01:44.000 --> 00:01:47.400
+And we use Spark SQL
+for large engineering tables.
+
+00:01:47.400 --> 00:01:50.940
+In this diagram, the three contributions
+sit in specific places.
+
+00:01:50.940 --> 00:01:54.000
+Capabilities in the image, SQL
+and risk agents,
+
+00:01:54.000 --> 00:01:55.670
+controlled routing on every arrow,
+
+00:01:55.670 --> 00:01:58.470
+and the definition
+on the term clarification path.
+
+00:01:59.030 --> 00:02:01.620
+Here's the workflow with all six agents.
+
+00:02:01.620 --> 00:02:04.750
+First, the planning agent
+returns a JSON plan in one call,
+
+00:02:04.750 --> 00:02:07.060
+and code enforces its routes and limits.
+
+00:02:07.470 --> 00:02:10.290
+Second, the image analysis agent
+detects defects,
+
+00:02:10.290 --> 00:02:13.500
+and the VLM reviews
+each detection separately.
+
+00:02:13.500 --> 00:02:16.860
+Third, the knowledge retrieval agent
+sends definitions,
+
+00:02:16.860 --> 00:02:19.770
+label meanings and repair knowledge
+down separate routes.
+
+00:02:20.450 --> 00:02:22.700
+Fourth, the SQL agent
+runs a read-only query
+
+00:02:22.700 --> 00:02:24.120
+based on the knowledge agent.
+
+00:02:24.750 --> 00:02:26.690
+And fifth, the risk assessment agent
+
+00:02:26.690 --> 00:02:30.140
+scores the current condition
+for each returned element record.
+
+00:02:30.140 --> 00:02:33.300
+And finally, the report agent
+collects all the information,
+
+00:02:33.300 --> 00:02:35.650
+writes the answer and cites the source.
+
+00:02:36.020 --> 00:02:38.150
+Every call sees only its routed evidence,
+
+00:02:38.150 --> 00:02:40.540
+and all records are saved
+for offline auditing.
+
+00:02:41.280 --> 00:02:43.180
+Here's the interface users will see,
+
+00:02:43.180 --> 00:02:45.510
+with detection and VLM review on the left
+
+00:02:45.510 --> 00:02:47.860
+and source-linked findings on the right.
+
+00:02:47.860 --> 00:02:50.250
+A system demo will follow
+later in the video.
+
+00:02:52.100 --> 00:02:54.030
+To evaluate the three contributions,
+
+00:02:54.030 --> 00:02:56.990
+we ran four tests with the same model set
+and data snapshot.
+
+00:02:57.240 --> 00:02:59.680
+First, we ran an end-to-end comparison
+
+00:02:59.680 --> 00:03:02.620
+on 24 fixed questions
+graded by two LLM judges.
+
+00:03:02.880 --> 00:03:05.110
+Second, we conducted an offline audit
+
+00:03:05.110 --> 00:03:07.120
+of every model call and reported number.
+
+00:03:07.290 --> 00:03:10.650
+Third, we performed a paired ablation
+of the definition channel.
+
+00:03:10.700 --> 00:03:13.600
+And fourth, we ran component tests
+for the detector,
+
+00:03:13.600 --> 00:03:16.580
+the VLM review
+and the condition classifier.
+
+00:03:17.560 --> 00:03:20.030
+Let's start with
+the end-to-end comparison.
+
+00:03:20.170 --> 00:03:23.580
+On text, the judges rated 9 and 6
+BDS answers as successful,
+
+00:03:23.660 --> 00:03:26.140
+while the two baselines
+reached at most 3.
+
+00:03:26.250 --> 00:03:29.390
+So on text, the specialized
+capabilities helped.
+
+00:03:29.610 --> 00:03:31.550
+But images are the exception.
+
+00:03:31.680 --> 00:03:34.990
+No BDS answer to an image question
+was graded successful.
+
+00:03:35.080 --> 00:03:37.350
+A later slide will explain why.
+
+00:03:38.090 --> 00:03:41.020
+Two blind human raters agreed
+with the ranking.
+
+00:03:41.160 --> 00:03:43.910
+Still, both judges missed
+some planted errors.
+
+00:03:44.120 --> 00:03:47.170
+So a judge's score alone
+cannot verify an answer.
+
+00:03:47.410 --> 00:03:50.140
+That is why we also audited
+the numbers directly.
+
+00:03:51.580 --> 00:03:54.930
+Next, the offline audit checks
+the process itself
+
+00:03:54.930 --> 00:03:57.100
+from the saved records,
+with no model calls.
+
+00:03:57.270 --> 00:03:59.340
+Every call followed its predefined route,
+
+00:03:59.340 --> 00:04:01.770
+and every audited number
+traced back to the record.
+
+00:04:02.030 --> 00:04:04.920
+Source IDs were less complete
+for database numbers.
+
+00:04:04.920 --> 00:04:08.090
+A replay showed this depends on
+the report prompt, not the router.
+
+00:04:09.040 --> 00:04:10.940
+Still, grounded does not mean correct.
+
+00:04:10.940 --> 00:04:13.960
+In one ranking task, every number
+came from the returned rows,
+
+00:04:14.030 --> 00:04:17.180
+yet the query broke a tie differently
+from the fact card.
+
+00:04:17.860 --> 00:04:20.959
+So the routing worked, but what failed
+was model judgment
+
+00:04:20.959 --> 00:04:23.680
+in VLM review and SQL row selection.
+
+00:04:24.790 --> 00:04:26.990
+Now let's go back to our opening question.
+
+00:04:27.100 --> 00:04:29.800
+How can the system know that
+“serious” means code 3?
+
+00:04:30.020 --> 00:04:32.340
+The definition channel helped where
+
+00:04:32.340 --> 00:04:34.490
+codes came from a manual or regulation,
+
+00:04:34.570 --> 00:04:37.880
+raising accuracy from about 29% to 63%.
+
+00:04:38.020 --> 00:04:41.750
+It also improved on terms whose
+definitions changed over time.
+
+00:04:42.120 --> 00:04:45.630
+Common terms were our control group
+and rarely needed a definition,
+
+00:04:45.690 --> 00:04:47.780
+while held-out questions showed no gain.
+
+00:04:48.290 --> 00:04:51.010
+Where definitions mattered,
+accuracy followed delivery.
+
+00:04:51.050 --> 00:04:53.950
+So the weak steps are planning
+the definition query
+
+00:04:53.950 --> 00:04:56.190
+and retrieving the governing clause.
+
+00:04:56.760 --> 00:04:59.260
+The component tests explain
+the image results.
+
+00:04:59.460 --> 00:05:02.100
+The visual evidence is precise but sparse.
+
+00:05:02.270 --> 00:05:05.370
+At its high-confidence threshold,
+the detector is usually right.
+
+00:05:05.400 --> 00:05:07.960
+Yet it catches only about
+a quarter of defects.
+
+00:05:08.170 --> 00:05:12.510
+Detections below that threshold go
+to the VLM for review as candidates.
+
+00:05:12.770 --> 00:05:15.040
+The review removes false positives,
+
+00:05:15.040 --> 00:05:17.600
+but also rejects some real defects.
+
+00:05:18.130 --> 00:05:20.990
+As a result, answers rest
+on a few reliable findings
+
+00:05:20.990 --> 00:05:23.410
+and may miss the defects
+the question asks about.
+
+00:05:23.540 --> 00:05:27.950
+Separately, the condition classifier
+performed well above the positive rate.
+
+00:05:28.010 --> 00:05:31.100
+Still, it describes current condition,
+not a forecast.
+
+00:05:31.740 --> 00:05:32.950
+Next, I will show a demo.
+
+00:05:35.050 --> 00:05:38.950 line:68%
+[Silent demonstration with on-screen text]
+
+00:06:31.150 --> 00:06:33.600
+The results for our three contributions.
+
+00:06:33.600 --> 00:06:37.550
+First, the specialized capabilities
+improved success on text questions,
+
+00:06:37.550 --> 00:06:40.900
+while image-based assessment
+still remains limited.
+
+00:06:41.200 --> 00:06:44.200
+Second, every model call followed
+its predefined route,
+
+00:06:44.200 --> 00:06:47.250
+and every audited number traced back
+to the execution record.
+
+00:06:47.500 --> 00:06:51.850
+Third, the definition channel helped on
+terms coded in manuals and regulations,
+
+00:06:51.950 --> 00:06:53.700
+and accuracy followed delivery.
+
+00:06:54.100 --> 00:06:55.850
+When source definitions arrive,
+
+00:06:55.850 --> 00:06:58.850
+they let SQL map engineering terms
+to the database source.
+
+00:06:59.200 --> 00:07:01.000
+These limits point to our next steps.
+
+00:07:01.000 --> 00:07:03.200
+Because grounded rows
+may not match the question
+
+00:07:03.200 --> 00:07:05.150
+and attribution depends on the prompt,
+
+00:07:05.250 --> 00:07:07.150
+we plan to add row-fit checks
+
+00:07:07.150 --> 00:07:09.200
+and require a source ID for every number.
+
+00:07:09.500 --> 00:07:13.300
+For images, we will build defect datasets
+with bridge inspectors
+
+00:07:13.400 --> 00:07:17.200
+and evaluate the system with inspection
+experts on larger datasets.
+
+00:07:17.650 --> 00:07:20.580
+Finally, we will improve definition
+planning and retrieval
+
+00:07:20.580 --> 00:07:23.000
+so that definitions arrive reliably.
+
+00:07:23.200 --> 00:07:25.950
+If possible, we will also add A2A and MCP
+
+00:07:26.100 --> 00:07:28.300
+to fit modern requirements.
+
+00:07:28.800 --> 00:07:31.600
+Thank you for listening.
+I'm happy to take any questions.
+
+00:07:32.000 --> 00:07:33.980
+[Q1a: Where did the bridge
+records come from?]
+
+00:07:34.000 --> 00:07:37.100
+The Federal Highway Administration
+has a web portal,
+
+00:07:37.100 --> 00:07:40.000
+and all the bridge data
+are stored there.
+
+00:07:40.000 --> 00:07:42.400
+They are called the NBE and NBI data.
+
+00:07:42.636 --> 00:07:43.460
+[Q1b: Where did you get
+the inspection photos?]
+
+00:07:43.460 --> 00:07:46.350
+And for the photos, the image data,
+
+00:07:46.350 --> 00:07:48.085
+they actually come from open sources.
+
+00:07:48.091 --> 00:07:51.000
+[Q2: Were the images already labeled?]
+
+00:07:51.000 --> 00:07:52.900
+Yes. Those public datasets,
+
+00:07:52.900 --> 00:07:54.600
+someone already labeled them.
