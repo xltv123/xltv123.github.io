@@ -1,29 +1,28 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:04.950
-Robotics and Applied AI. Four projects by Junjie
-Ma.
+00:00:00.000 --> 00:00:01.950
+Junjie Ma · Robotics and Applied AI
 
-00:00:05.000 --> 00:00:08.900
+00:00:02.000 --> 00:00:06.220
 A robot has six steps left. Can it bring back and
 upload two packets?
 
-00:00:08.920 --> 00:00:12.780
+00:00:06.250 --> 00:00:10.430
 Five moves and two uploads take seven steps. The
 full check blocks the handoff.
 
-00:00:12.820 --> 00:00:16.950
+00:00:10.470 --> 00:00:14.950
 The full check reserves time for both travel and
 uploads.
 
-00:00:17.000 --> 00:00:20.550
+00:00:15.000 --> 00:00:19.100
 The first angle makes this apple look unchanged.
 
-00:00:20.580 --> 00:00:24.280
+00:00:19.130 --> 00:00:23.400
 The system reused its first decision. It missed
 the bite on the back.
 
-00:00:24.340 --> 00:00:29.950
+00:00:23.470 --> 00:00:29.950
 Grouping views cut false alarms but could hide
 real changes.
 
